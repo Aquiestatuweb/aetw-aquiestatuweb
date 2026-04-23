@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ═══════════════════════════════════════════════════
+       SEO — Claude rellena estos campos con el briefing
+  ════════════════════════════════════════════════════ -->
+  <title>{{TITULO_SEO}}</title>
+  <meta name="description" content="{{DESCRIPCION_SEO}}" />
+  <meta property="og:title"       content="{{TITULO_SEO}}" />
+  <meta property="og:description" content="{{DESCRIPCION_SEO}}" />
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="{{URL_DOMINIO}}" />
+
+  <!-- ═══════════════════════════════════════════════════
+       GOOGLE ANALYTICS 4
+       Sustituir {{GA4_ID}} por el Measurement ID del cliente
+       Formato: G-XXXXXXXXXX
+       Cómo conseguirlo: analytics.google.com → Admin → Data Streams
+  ════════════════════════════════════════════════════ -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{GA4_ID}}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{GA4_ID}}');
+  </script>
+
+  <!-- ═══════════════════════════════════════════════════
+       META PIXEL
+       Sustituir {{META_PIXEL_ID}} por el Pixel ID del cliente
+       Formato: número de 15-16 dígitos
+       Cómo conseguirlo: business.facebook.com → Events Manager
+  ════════════════════════════════════════════════════ -->
+  <script>
+    !function(f,b,e,v,n,t,s){
+    if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '{{META_PIXEL_ID}}');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id={{META_PIXEL_ID}}&ev=PageView&noscript=1" />
+  </noscript>
+
+  <!-- ═══════════════════════════════════════════════════
+       FUENTE — Claude elige según el tono del briefing
+  ════════════════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="{{GOOGLE_FONT_URL}}" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════
+       VARIABLES — Claude las rellena según el briefing
+    ════════════════════════════════════════════════════ */
+    :root {
+      --color-primario:   {{COLOR_PRIMARIO}};
+      --color-secundario: {{COLOR_SECUNDARIO}};
+      --color-acento:     {{COLOR_ACENTO}};
+      --color-fondo:      {{COLOR_FONDO}};
+      --color-texto:      {{COLOR_TEXTO}};
+      --fuente-titular:   {{FUENTE_TITULAR}};
+      --fuente-cuerpo:    {{FUENTE_CUERPO}};
+      --radio:            8px;
+      --max-ancho:        1100px;
+    }
+
+    /* Claude genera todo el CSS aquí según diseño del briefing */
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       SECCIONES — Claude genera el HTML completo
+       Orden obligatorio:
+  ════════════════════════════════════════════════════ -->
+
+  <!-- NAV -->
+
+  <!-- HERO -->
+
+  <!-- BENEFICIOS -->
+
+  <!-- PROCESO -->
+
+  <!-- TESTIMONIOS -->
+
+  <!-- PRECIO -->
+
+  <!-- FAQ -->
+
+  <!-- CTA FINAL -->
+
+  <!-- FORMULARIO (Web3Forms — access_key del briefing) -->
+
+  <!-- FOOTER -->
+
+
+  <script>
+    /* ═══════════════════════════════════════════════════
+       TRACKING DE EVENTOS
+       Estos listeners ya están configurados.
+       Claude no debe cambiarlos, solo asegurarse de que
+       los botones CTA tienen la clase "cta-primary"
+       y el formulario tiene id="contact-form"
+    ════════════════════════════════════════════════════ */
+
+    // Evento: clic en cualquier botón CTA principal
+    document.querySelectorAll('.cta-primary').forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Meta Pixel: registra un Lead
+        if (typeof fbq !== 'undefined') fbq('track', 'Lead');
+        // Google Analytics: registra el clic
+        if (typeof gtag !== 'undefined') gtag('event', 'cta_click', {
+          event_category: 'engagement',
+          event_label: btn.textContent.trim()
+        });
+      });
+    });
+
+    // Evento: formulario enviado
+    const form = document.getElementById('contact-form');
+    if (form) {
+      form.addEventListener('submit', () => {
+        if (typeof fbq !== 'undefined') fbq('track', 'Contact');
+        if (typeof gtag !== 'undefined') gtag('event', 'form_submit', {
+          event_category: 'lead'
+        });
+      });
+    }
+
+    // Nav: añade clase al hacer scroll
+    const nav = document.querySelector('nav');
+    if (nav) {
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+      }, { passive: true });
+    }
+
+    // Animaciones de entrada al hacer scroll
+    const reveals = document.querySelectorAll('.reveal');
+    if (reveals.length) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => io.observe(el));
+    }
+  </script>
+
+</body>
+</html>

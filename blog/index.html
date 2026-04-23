@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — {{NOMBRE_NEGOCIO}}</title>
+  <meta name="description" content="Artículos y recursos sobre {{SECTOR}} de {{NOMBRE_NEGOCIO}}." />
+
+  <!-- GA4 — mismo ID que index.html -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{GA4_ID}}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{GA4_ID}}');
+  </script>
+
+  <!-- Meta Pixel — mismo ID que index.html -->
+  <script>
+    !function(f,b,e,v,n,t,s){
+    if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '{{META_PIXEL_ID}}');
+    fbq('track', 'PageView');
+  </script>
+
+  <!-- Misma fuente que index.html -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="{{GOOGLE_FONT_URL}}" rel="stylesheet" />
+
+  <style>
+    /* Claude copia aquí las variables CSS del index.html del cliente */
+    :root {
+      --color-primario:   {{COLOR_PRIMARIO}};
+      --color-secundario: {{COLOR_SECUNDARIO}};
+      --color-acento:     {{COLOR_ACENTO}};
+      --color-fondo:      {{COLOR_FONDO}};
+      --color-texto:      {{COLOR_TEXTO}};
+      --fuente-titular:   {{FUENTE_TITULAR}};
+      --fuente-cuerpo:    {{FUENTE_CUERPO}};
+      --radio:            8px;
+      --max-ancho:        1100px;
+    }
+    /* Claude genera el CSS del nav y footer igual que en index.html */
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV — idéntico al de index.html -->
+
+  <!-- BLOG -->
+  <main style="padding: 8rem 0 5rem;">
+    <div style="max-width: var(--max-ancho); margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); text-align: center;">
+      <p style="font-size: .75rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--color-acento); margin-bottom: 1rem;">Recursos</p>
+      <h1 style="font-family: var(--fuente-titular); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem; color: var(--color-texto);">
+        Próximamente
+      </h1>
+      <p style="font-size: 1.1rem; color: var(--color-secundario); max-width: 40ch; margin: 0 auto 2rem;">
+        Artículos y recursos sobre {{SECTOR}}. En breve publicamos el primer contenido.
+      </p>
+      <a href="/" style="display: inline-block; padding: .85rem 2rem; background: var(--color-acento); color: var(--color-fondo); border-radius: var(--radio); font-weight: 500; text-decoration: none;">
+        ← Volver al inicio
+      </a>
+    </div>
+  </main>
+
+  <!-- FOOTER — idéntico al de index.html -->
+
+</body>
+</html>
